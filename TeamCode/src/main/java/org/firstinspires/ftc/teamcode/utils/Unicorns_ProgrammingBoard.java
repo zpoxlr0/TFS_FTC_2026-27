@@ -16,7 +16,7 @@ import org.firstinspires.ftc.teamcode.ShooterPidTuning;
 
 public class Unicorns_ProgrammingBoard {
 
-    private static final double OUTTAKE_INITIAL_SPEED = 0.67;
+    private static final double OUTTAKE_INITIAL_SPEED = 0.77;
     private static final double COUNTERSPIN_INITIAL_SPEED = 0.61;
     private static final double SHOOTER_SPEED_STEP = 0.05;
     private static final double MAX_HUB_VELOCITY = 32767.0;
@@ -231,15 +231,26 @@ public class Unicorns_ProgrammingBoard {
                 counterspinMotor.getPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER);
 
         // TODO: Change these values to the actual PIDF constants when we find them.
-        ShooterPidTuning.outtakeP = outtake.p;
-        ShooterPidTuning.outtakeI = outtake.i;
-        ShooterPidTuning.outtakeD = outtake.d;
-        ShooterPidTuning.outtakeF = outtake.f;
+//        ShooterPidTuning.outtakeP = outtake.p;
+//        ShooterPidTuning.outtakeI = outtake.i;
+//        ShooterPidTuning.outtakeD = outtake.d;
+//        ShooterPidTuning.outtakeF = outtake.f;
 
-        ShooterPidTuning.counterspinP = counterspin.p;
-        ShooterPidTuning.counterspinI = counterspin.i;
-        ShooterPidTuning.counterspinD = counterspin.d;
-        ShooterPidTuning.counterspinF = counterspin.f;
+        ShooterPidTuning.outtakeP = 15;
+        ShooterPidTuning.outtakeI = 2.7;
+        ShooterPidTuning.outtakeD = 0;
+        ShooterPidTuning.outtakeF = 0;
+
+//        ShooterPidTuning.counterspinP = counterspin.p;
+//        ShooterPidTuning.counterspinI = counterspin.i;
+//        ShooterPidTuning.counterspinD = counterspin.d;
+//        ShooterPidTuning.counterspinF = counterspin.f;
+
+        ShooterPidTuning.counterspinP = 10;
+        ShooterPidTuning.counterspinI = 9;
+        ShooterPidTuning.counterspinD = 0;
+        ShooterPidTuning.counterspinF = 0;
+
         ShooterPidTuning.apply = false;
     }
 

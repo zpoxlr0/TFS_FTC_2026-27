@@ -88,8 +88,8 @@ public class Unicorns_TeleOp_A extends LinearOpMode {
 
                 // DRIVING
                 double forward = -gamepad1.left_stick_y;
-                double turn = gamepad1.left_stick_x;
-                double strafe = gamepad1.right_stick_x;
+                double strafe = gamepad1.left_stick_x;
+                double turn = gamepad1.right_stick_x;
 
                 // LT = full speed (100%)
                 // Otherwise 70%

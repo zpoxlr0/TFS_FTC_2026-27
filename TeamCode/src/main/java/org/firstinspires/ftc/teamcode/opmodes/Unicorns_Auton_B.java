@@ -280,7 +280,7 @@ public class Unicorns_Auton_B extends OpMode {
         strafe *= direction;
         turn *= direction;
 
-        board.drive(forward, turn, strafe, 1.0);
+        board.drive(forward, strafe, turn, 1.0);
         board.setIntake(intake);
         board.setOuttake(outtake);
         board.setTransfer(transfer);

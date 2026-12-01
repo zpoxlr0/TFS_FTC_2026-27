@@ -157,6 +157,26 @@ public class Unicorns_ProgrammingBoard {
         );
     }
 
+    public boolean turnToHeading(double targetHeading) {
+        double difference = stampede.angleDifference(getHeading(), targetHeading);
+
+        if (!Double.isFinite(difference)) {
+            drive(0, 0, 0, 1.0);
+            return false;
+        }
+
+        // Within 2 degrees counts as matching.
+        if (difference <= 2 && difference >= -2) {
+            drive(0, 0, 0, 1.0);
+            return true;
+        }
+
+        double turnPower = Math.copySign(0.20, difference);
+        drive(0, 0, turnPower, 1.0);
+
+        return false;
+    }
+
     public void setIntake(boolean intakeOn, boolean reverse) {
         this.intakeOn = intakeOn;
 

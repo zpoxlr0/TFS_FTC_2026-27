@@ -16,8 +16,8 @@ import org.firstinspires.ftc.teamcode.ShooterPidTuning;
 
 public class Unicorns_ProgrammingBoard {
 
-    private static final double OUTTAKE_INITIAL_SPEED = 0.77;
-    private static final double COUNTERSPIN_INITIAL_SPEED = 0.61;
+    private static final double OUTTAKE_INITIAL_SPEED = 0.63;
+    private static final double COUNTERSPIN_INITIAL_SPEED = 0.63;
     private static final double SHOOTER_SPEED_STEP = 0.05;
     private static final double MAX_HUB_VELOCITY = 32767.0;
 
@@ -236,20 +236,25 @@ public class Unicorns_ProgrammingBoard {
 //        ShooterPidTuning.outtakeD = outtake.d;
 //        ShooterPidTuning.outtakeF = outtake.f;
 
-        ShooterPidTuning.outtakeP = 15;
-        ShooterPidTuning.outtakeI = 2.7;
+//        ShooterPidTuning.outtakeP = 15;
+//        ShooterPidTuning.outtakeI = 2.7;
+//        ShooterPidTuning.outtakeD = 0;
+//        ShooterPidTuning.outtakeF = 0;
+//
+        ShooterPidTuning.outtakeP = 1.3;
+        ShooterPidTuning.outtakeI = 0.11;
         ShooterPidTuning.outtakeD = 0;
-        ShooterPidTuning.outtakeF = 0;
+        ShooterPidTuning.outtakeF = 12.8;
 
 //        ShooterPidTuning.counterspinP = counterspin.p;
 //        ShooterPidTuning.counterspinI = counterspin.i;
 //        ShooterPidTuning.counterspinD = counterspin.d;
 //        ShooterPidTuning.counterspinF = counterspin.f;
 
-        ShooterPidTuning.counterspinP = 10;
-        ShooterPidTuning.counterspinI = 9;
+        ShooterPidTuning.counterspinP = 1.3;
+        ShooterPidTuning.counterspinI = 0.11;
         ShooterPidTuning.counterspinD = 0;
-        ShooterPidTuning.counterspinF = 0;
+        ShooterPidTuning.counterspinF = 12.5;
 
         ShooterPidTuning.apply = false;
     }

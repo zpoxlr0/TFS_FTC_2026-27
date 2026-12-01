@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.opmodes;
+package org.firstinspires.ftc.teamcode.opmodes.unicorns;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
@@ -9,7 +9,7 @@ import org.firstinspires.ftc.teamcode.utils.Unicorns_ProgrammingBoard;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-@Autonomous(name = "Unicorns Auton B", group = "Unicorns")
+@Autonomous(name = "Unicorns Auton B", group = "Unicorns Legacy OpMode")
 public class Unicorns_Auton_B extends OpMode {
     // VARIABLES //
     // programming board

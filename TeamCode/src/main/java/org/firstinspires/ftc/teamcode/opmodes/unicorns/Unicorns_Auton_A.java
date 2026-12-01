@@ -1,11 +1,11 @@
 
-package org.firstinspires.ftc.teamcode.opmodes;
+package org.firstinspires.ftc.teamcode.opmodes.unicorns;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 
-@Autonomous(name = "Unicorns Auton A", group = "Unicorns")
+@Autonomous(name = "Unicorns Auton A.1", group = "Unicorns Legacy TeleOp")
 public class Unicorns_Auton_A extends LinearOpMode {
 
     private DcMotor leftFrontDrive;

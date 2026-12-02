@@ -21,9 +21,36 @@ public class Unicorns_Auton_D extends OpMode {
         board.init(hardwareMap);
     }
 
-
     @Override
     public void loop() {
-        // Statemachine
+        telemetry.addData("State", state);
+
+        switch (state) {
+            case "START":
+                state = "SHOOT 1";
+                break;
+            case "SHOOT 1":
+                board.shoot(true, true);
+                break;
+            case "GOTO_GARDEN":
+                break;
+            case "INTAKE_1":
+                break;
+            case "GOTO_OPPOSITE_HIVE_1":
+                break;
+            case "SHOOT 2":
+                break;
+            case "GOTO_FLOWER":
+                break;
+            case "INTAKE_2":
+                break;
+            case "GOTO_OPPOSITE_HIVE_2":
+                break;
+            case "SHOOT 3":
+                break;
+            case "PARK":
+                break
+        }
+
     }
 }

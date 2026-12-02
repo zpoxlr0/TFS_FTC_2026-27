@@ -360,6 +360,15 @@ public class Unicorns_ProgrammingBoard {
         );
     }
 
+
+    ///  Used in Autons to enable transfer and outtake at the same time in a more simple way
+    public void shoot(boolean enabled, boolean feed) {
+        setOuttake(enabled);
+        setTransfer(enabled && feed);
+    }
+
+
+
     public void reportShooterTelemetry(Telemetry telemetry) {
         telemetry.addData("Outtake target (ticks/s)", "%.1f", outtakeTargetVelocity);
         telemetry.addData("Outtake velocity (ticks/s)", "%.1f", outtakeMotor.getVelocity());

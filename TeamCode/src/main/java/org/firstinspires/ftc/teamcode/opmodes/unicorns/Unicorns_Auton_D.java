@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.utils.Unicorns_ProgrammingBoard;
+import org.firstinspires.ftc.teamcode.utils.DriveTo;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -15,10 +16,12 @@ import java.util.Map;
 public class Unicorns_Auton_D extends OpMode {
     String state = "START";
     Unicorns_ProgrammingBoard board = new Unicorns_ProgrammingBoard();
+    DriveTo driveTo;
 
     @Override
     public void init() {
         board.init(hardwareMap);
+        driveTo = new DriveTo(board);
     }
 
     @Override
@@ -49,7 +52,7 @@ public class Unicorns_Auton_D extends OpMode {
             case "SHOOT 3":
                 break;
             case "PARK":
-                break
+                break;
         }
 
     }

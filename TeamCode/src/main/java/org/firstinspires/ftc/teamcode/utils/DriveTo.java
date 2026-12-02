@@ -69,9 +69,8 @@ public class DriveTo {
     double startTime = System.currentTimeMillis() * 0.001;
     public boolean areWeThereYet = true;
 
-    public DriveTo(Stampede stampede, Telemetry telemetry) {
-        this.stampede = stampede;
-        this.telemetry = telemetry;
+    public DriveTo(Unicorns_ProgrammingBoard board) {
+        this.board = board;
     }
 
     /*
@@ -180,7 +179,7 @@ public class DriveTo {
      * @param telemetry
      */
     public void sendTelemetry(Telemetry telemetry) {
-        double[] distanceToDrive = stampede.getTravelValues(xTarget, yTarget, headingTarget);
+        double[] distanceToDrive = board.getTravelValues(xTarget, yTarget, headingTarget);
         telemetry.addData("distanceToDrive", "%4.2f %4.2f %4.2f", distanceToDrive[0], distanceToDrive[1], distanceToDrive[2]);
     }
 
@@ -193,7 +192,7 @@ public class DriveTo {
         if (areWeThereYet) {
             return;
         }
-        double[] distanceToDrive = stampede.getTravelValues(xTarget, yTarget, headingTarget);
+        double[] distanceToDrive = board.getTravelValues(xTarget, yTarget, headingTarget);
         //when robot is close enough to target distance it stops driving
         if (stopBetweenTarget && Math.abs(distanceToDrive[0]) < CLOSE_ENOUGH_DISTANCE &&
                 Math.abs(distanceToDrive[1]) < CLOSE_ENOUGH_DISTANCE &&
@@ -227,7 +226,7 @@ public class DriveTo {
             didRobotMove = (
                     Math.abs(distanceToDrive[0] - lastDistanceToDrive[0]) > MIN_MOVE_DIST ||
                             Math.abs(distanceToDrive[1] - lastDistanceToDrive[1]) > MIN_MOVE_DIST ||
-                            Math.abs(stampede.angleDifference(distanceToDrive[2], lastDistanceToDrive[2])) > MIN_MOVE_ANGLE);
+                            Math.abs(board.angleDifference(distanceToDrive[2], lastDistanceToDrive[2])) > MIN_MOVE_ANGLE);
         }
 
         if (didRobotMove) {

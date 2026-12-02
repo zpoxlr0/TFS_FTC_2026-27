@@ -1,7 +1,5 @@
 package org.firstinspires.ftc.teamcode.utils;
 
-// Test github version control
-
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -367,7 +365,17 @@ public class Unicorns_ProgrammingBoard {
         setTransfer(enabled && feed);
     }
 
+    public double[] getTravelValues(
+            double x,
+            double y,
+            double heading
+    ) {
+        return stampede.getTravelValues(x, y, heading);
+    }
 
+    public double angleDifference(double first, double second) {
+        return stampede.angleDifference(first, second);
+    }
 
     public void reportShooterTelemetry(Telemetry telemetry) {
         telemetry.addData("Outtake target (ticks/s)", "%.1f", outtakeTargetVelocity);

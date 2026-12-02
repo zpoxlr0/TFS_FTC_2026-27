@@ -23,7 +23,6 @@ public class Unicorns_Auton_A extends OpMode {
 
     @Override
     public void loop() {
-        board.drive(0.1,0,0,1);
+        board.drive(0.2,0,0,1);
     }
-
 }

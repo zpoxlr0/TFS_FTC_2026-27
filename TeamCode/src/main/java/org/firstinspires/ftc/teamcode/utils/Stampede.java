@@ -123,6 +123,27 @@ public class Stampede {
 
     }
 
+    public Stampede(
+            DcMotor lf, DcMotor lb,
+            DcMotor rf, DcMotor rb,
+            IMU imu
+    ) {
+        driveFrontLeft = (DcMotorEx) lf;
+        driveRearLeft = (DcMotorEx) lb;
+        driveFrontRight = (DcMotorEx) rf;
+        driveRearRight = (DcMotorEx) rb;
+
+        hasWheelEncoders = true;
+        angleTracker = new AngleTrackerIMU(imu);
+
+        flLastPosition = lf.getCurrentPosition();
+        rlLastPosition = lb.getCurrentPosition();
+        frLastPosition = rf.getCurrentPosition();
+        rrLastPosition = rb.getCurrentPosition();
+
+        resetCalibrationReadings();
+    }
+
     public DcMotorEx setUpEncoderMotor(
             String identifier, DcMotor.Direction direction,
             double pidf_p, double pidf_i, double pidf_d, double pidf_f) {
@@ -468,10 +489,15 @@ public class Stampede {
      * @param telemetry
      */
     public void reportTelemetry(Telemetry telemetry){
-        if(hasWheelEncoders){
-            telemetry.addData("Wheel Encoder Postions", "fl: %d, fr: %d, rl: %d, rr: %d",
-                    driveFrontLeft.getCurrentPosition(), driveFrontRight.getCurrentPosition(),
-                    driveRearLeft.getCurrentPosition(), driveRearRight.getCurrentPosition());
+        if (hasWheelEncoders) {
+            telemetry.addData(
+                    "Wheel Encoder Positions (FL/FR/RL/RR)",
+                    "%d / %d / %d / %d",
+                    driveFrontLeft.getCurrentPosition() - calibrationFL,
+                    driveFrontRight.getCurrentPosition() - calibrationFR,
+                    driveRearLeft.getCurrentPosition() - calibrationRL,
+                    driveRearRight.getCurrentPosition() - calibrationRR
+            );
         }
         if(odopodLeft != null){
             telemetry.addData("Odo Pod Postions", "left: %d, middle: %d, right: %d",
@@ -519,5 +545,35 @@ public class Stampede {
                 A[0][1] * (b[1] * A[2][0] - A[1][0] * b[2]) +
                 b[0] * (A[1][0] * A[2][1] - A[1][1] * A[2][0])) / determinant;
         return new double[]{x, y, z};
+    }
+
+    public double getX() {
+        return xFieldPos;
+    }
+
+    public double getY() {
+        return yFieldPos;
+    }
+
+    public double getHeading() {
+        return headingField;
+    }
+
+    public boolean isTrackingReady() {
+        return angleTracker != null
+                && driveFrontLeft != null
+                && driveRearLeft != null
+                && driveFrontRight != null
+                && driveRearRight != null;
+    }
+
+    private int calibrationFL, calibrationFR;
+    private int calibrationRL, calibrationRR;
+
+    public void resetCalibrationReadings() {
+        calibrationFL = driveFrontLeft.getCurrentPosition();
+        calibrationFR = driveFrontRight.getCurrentPosition();
+        calibrationRL = driveRearLeft.getCurrentPosition();
+        calibrationRR = driveRearRight.getCurrentPosition();
     }
 }

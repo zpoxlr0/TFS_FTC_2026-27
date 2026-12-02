@@ -103,6 +103,7 @@ public class DriveTo {
         targetMaxSpeed = maxSpeed;
         lastTimeCheck = 0;
         areWeThereYet = false;
+        status = Status.MOVING;
         stopBetweenTarget = stopBetween;
     }
 
@@ -197,14 +198,17 @@ public class DriveTo {
         if (stopBetweenTarget && Math.abs(distanceToDrive[0]) < CLOSE_ENOUGH_DISTANCE &&
                 Math.abs(distanceToDrive[1]) < CLOSE_ENOUGH_DISTANCE &&
                 Math.abs(distanceToDrive[2]) < CLOSE_ENOUGH_ANGLE) {
+            status = Status.REACHED;
             areWeThereYet = true;
             board.drive(0, 0, 0, 1.0);
             wasStopped = true;
             return;
         }
+
         if (!stopBetweenTarget && Math.abs(distanceToDrive[0]) < NO_STOP_CLOSE_ENOUGH_DISTANCE &&
                 Math.abs(distanceToDrive[1]) < NO_STOP_CLOSE_ENOUGH_DISTANCE &&
                 Math.abs(distanceToDrive[2]) < NO_STOP_CLOSE_ENOUGH_ANGLE) {
+            status = Status.REACHED;
             areWeThereYet = true;
             wasStopped = false;
             //no drive 0 because the robot SHOULD NOT stop
@@ -236,6 +240,7 @@ public class DriveTo {
             lastMovementTime = currentTime;
         } else if (currentTime - lastMovementTime > MAX_STALL_TIME) {
             //leave the loop
+            status = Status.STALLED;
             areWeThereYet = true;
             wasStopped = true;
             board.drive(0, 0, 0, 1.0);
@@ -271,5 +276,33 @@ public class DriveTo {
         //drive
         // TODO: may need to swap rightSpeed and cwTurnSpeed
         board.drive(forwardSpeed, rightSpeed, cwTurnSpeed, 1.0);
+    }
+
+    public enum Status {
+        IDLE,
+        MOVING,
+        REACHED,
+        STALLED
+    }
+
+    private Status status = Status.IDLE;
+
+    public Status getStatus() {
+        return status;
+    }
+
+    public boolean isBusy() {
+        return status == Status.MOVING;
+    }
+
+    public boolean hasReachedTarget() {
+        return status == Status.REACHED;
+    }
+
+    public void cancel() {
+        board.drive(0, 0, 0, 1.0);
+        status = Status.IDLE;
+        areWeThereYet = true;
+        wasStopped = true;
     }
 }

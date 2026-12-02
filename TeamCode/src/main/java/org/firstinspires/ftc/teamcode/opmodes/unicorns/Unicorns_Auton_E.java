@@ -13,7 +13,13 @@ import java.util.Map;
 ///  Auton E - 3-tip auton (3-shoot side)
 
 @Autonomous(name = "Unicorns Auton E", group = "Unicorns Comp OpMode")
-public class Unicorns_Auton_E {
+public class Unicorns_Auton_E extends OpMode {
+    Unicorns_ProgrammingBoard board = new Unicorns_ProgrammingBoard();
 
+    @Override
+    public void init() {}
+
+    @Override
+    public void loop() {}
 
 }

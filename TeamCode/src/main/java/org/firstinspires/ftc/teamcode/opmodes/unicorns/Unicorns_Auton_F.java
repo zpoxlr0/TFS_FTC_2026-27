@@ -12,5 +12,12 @@ import java.util.Map;
 ///  Auton F - solo 1-tip from an empty hive; can be used as the other side of a 1-tip or 3-tip config
 
 @Autonomous(name = "Unicorns Auton F", group = "Unicorns Comp OpMode")
-public class Unicorns_Auton_F {
+public class Unicorns_Auton_F extends OpMode {
+    Unicorns_ProgrammingBoard board = new Unicorns_ProgrammingBoard();
+
+    @Override
+    public void init() {}
+
+    @Override
+    public void loop() {}
 }

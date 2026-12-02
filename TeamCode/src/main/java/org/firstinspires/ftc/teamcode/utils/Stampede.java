@@ -46,18 +46,18 @@ public class Stampede {
      * It's recommended to do more tests than one, here is an example if we had done 2 tests:
      * FORWARD_ENCODER_COUNTS_PER_INCH = ((3358 + 3439 + 3362 + 3416 + 3100 + 3100 + 3200 + 3200) / 8.0) / 96.0;
      */
-    public static double FORWARD_ENCODER_COUNTS_PER_INCH = ((3358 + 3439 + 3362 + 3416) / 4.0) / 96.0;
+    public static double FORWARD_ENCODER_COUNTS_PER_INCH = ((2736 + 2777 + 2744 + 2780) / 4.0) / 96.0;
     /**
      * Strafe Test:
      * Same thing as the forward except strafe right instead. Remember to use the absolute value of the wheel encoder values.
      */
-    public static double RIGHT_ENCODER_COUNTS_PER_INCH = ((4109 + 4056 + 3899 + 3884) / 4.0) / 96.0;
+    public static double RIGHT_ENCODER_COUNTS_PER_INCH = ((2322 + 2479 + 2495 + 2592) / 4.0) / 96.0;
     /**
      * Turn Test:
      * Rotated 10 times clockwise (360 degrees) for 1 test and recorded absolute value of wheel encoder counts. The total encoder counts
      * are divided by the number of data points, number of rotations, and 360 degrees.
      */
-    public static double CW_ENCODER_COUNTS_PER_DEGREE = ((28859 + 28843 + 28849 + 28840) / 4.0) / 10.0 / 360;
+    public static double CW_ENCODER_COUNTS_PER_DEGREE = ((20155 + 20087 + 20215 + 21856) / 4.0) / 10.0 / 360;
 
     /**
      * The odometry calibration process is very similar to the wheel encoder calibration, except you record

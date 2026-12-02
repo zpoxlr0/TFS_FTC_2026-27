@@ -13,9 +13,17 @@ import java.util.Map;
 
 
 @Autonomous(name = "Unicorns Auton C", group = "Unicorns Comp OpMode")
-public class Unicorns_Auton_C {
+public class Unicorns_Auton_C extends OpMode {
     String state = "START";
 
     @Override
+    public void init() {
+
+    }
+
+    @Override
+    public void loop() {
+
+    }
 
 }

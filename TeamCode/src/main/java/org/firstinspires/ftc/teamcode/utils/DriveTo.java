@@ -220,6 +220,9 @@ public class DriveTo {
 
         if (lastTimeCheck != 0) {
             double timeDelta = currentTime - lastTimeCheck;
+            if (timeDelta <= 0) {
+                return;
+            }
             forwardSpeed += (distanceToDrive[0] - lastDistanceToDrive[0]) / timeDelta * DISTANCE_PID_D;
             rightSpeed += (distanceToDrive[1] - lastDistanceToDrive[1]) / timeDelta * DISTANCE_PID_D;
             cwTurnSpeed += (distanceToDrive[2] - lastDistanceToDrive[2]) / timeDelta * ANGLE_PID_D;

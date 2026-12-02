@@ -9,6 +9,9 @@ import org.firstinspires.ftc.teamcode.utils.Unicorns_ProgrammingBoard;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+
+///  Auton E - 3-tip auton (3-shoot side)
+
 @Autonomous(name = "Unicorns Auton E", group = "Unicorns Comp OpMode")
 public class Unicorns_Auton_E {
 

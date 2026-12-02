@@ -9,6 +9,8 @@ import org.firstinspires.ftc.teamcode.utils.Unicorns_ProgrammingBoard;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+///  Auton D - solo 2-tip auton; likely to be the main used
+
 @Autonomous(name = "Unicorns Auton D", group = "Unicorns Comp OpMode")
 public class Unicorns_Auton_D {
 

@@ -9,6 +9,9 @@ import org.firstinspires.ftc.teamcode.utils.Unicorns_ProgrammingBoard;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+///  Auton B - Overengineered timing-based auton; DO NOT USE
+
+
 @Autonomous(name = "Unicorns Auton B", group = "Unicorns Legacy OpMode")
 public class Unicorns_Auton_B extends OpMode {
     // VARIABLES //

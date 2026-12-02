@@ -278,11 +278,11 @@ public class Stampede {
 
             // how far has robot moved, how many inches and degrees changed (forward, strafe, turn)
             // inches traveled forward
-            forwardDistance = ((flPositionChange - frPositionChange - rlPositionChange + rrPositionChange) / 4.0) / FORWARD_ENCODER_COUNTS_PER_INCH;
+            forwardDistance = ((flPositionChange + frPositionChange + rlPositionChange + rrPositionChange) / 4.0) / FORWARD_ENCODER_COUNTS_PER_INCH;
             // inches traveled right
-            rightDistance = ((flPositionChange + frPositionChange + rlPositionChange + rrPositionChange) / 4.0) / RIGHT_ENCODER_COUNTS_PER_INCH;
+            rightDistance = ((flPositionChange - frPositionChange + rlPositionChange - rrPositionChange) / 4.0) / RIGHT_ENCODER_COUNTS_PER_INCH;
             // turn angle in degrees
-            cwTurnAngle = ((flPositionChange + frPositionChange - rlPositionChange - rrPositionChange) / 4.0) / CW_ENCODER_COUNTS_PER_DEGREE;
+            cwTurnAngle = ((flPositionChange - frPositionChange - rlPositionChange + rrPositionChange) / 4.0) / CW_ENCODER_COUNTS_PER_DEGREE;
 
             // updating new last position
             flLastPosition = flPosition;

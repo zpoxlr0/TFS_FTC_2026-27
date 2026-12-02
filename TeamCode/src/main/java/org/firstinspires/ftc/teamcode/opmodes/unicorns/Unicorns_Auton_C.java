@@ -14,6 +14,8 @@ import java.util.Map;
 
 @Autonomous(name = "Unicorns Auton C", group = "Unicorns Comp OpMode")
 public class Unicorns_Auton_C {
-    /// State machine go BRRRRRRRRRR
+    String state = "START";
+
+    @Override
 
 }

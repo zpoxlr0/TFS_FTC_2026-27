@@ -2,11 +2,7 @@
 package org.firstinspires.ftc.teamcode.opmodes.unicorns;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
-import com.qualcomm.robotcore.hardware.DcMotor;
-
-import org.firstinspires.ftc.ftccommon.external.OnCreate;
 import org.firstinspires.ftc.teamcode.utils.Unicorns_ProgrammingBoard;
 
 

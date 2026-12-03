@@ -15,19 +15,19 @@ public class Unicorns_Auton_D extends OpMode {
     // COORDINATES
     // Replace every NaN with the ROBOT CENTER position in field inches.
     private static final Point START =
-            new Point(Double.NaN, Double.NaN);
+            new Point(-63.00, 17.00);
 
     private static final Point A =
-            new Point(Double.NaN, Double.NaN); // Garden entry
+            new Point(-63.00, 60.00); // Garden entry
 
     private static final Point B =
-            new Point(Double.NaN, Double.NaN); // Waypoint / parking
+            new Point(47.00, 63.00); // Waypoint / parking
 
     private static final Point C =
-            new Point(Double.NaN, Double.NaN); // Shooting position
+            new Point(63.00, 17.00); // Shooting position
 
     private static final Point D =
-            new Point(Double.NaN, Double.NaN); // Flower contact
+            new Point(63.00, 38.00); // Flower contact
 
     private static final double START_HEADING = 0;
 

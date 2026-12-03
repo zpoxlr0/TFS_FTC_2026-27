@@ -18,8 +18,8 @@ public class Unicorns_TeleOp_A extends LinearOpMode {
     private final ElapsedTime runtime = new ElapsedTime();
 
     // Starting position for tracking
-    private static final double START_X = -72;
-    private static final double START_Y = -72;
+    private static final double START_X = -68.00; // Change depend on field
+    private static final double START_Y = 15; // Change depend on field
     private static final double START_HEADING = 0;
 
     @Override

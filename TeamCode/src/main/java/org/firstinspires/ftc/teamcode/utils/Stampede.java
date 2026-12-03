@@ -204,7 +204,7 @@ public class Stampede {
         // If using wheel encoders pass true, otherwise pass false
         initWheelHardware(true);
         // If using odometry pods pass true, otherwise pass false
-        if (false) {
+        if (true) {
             odopodLeft = hwMap.get(DcMotorEx.class, "odoleft");
             odopodRight = hwMap.get(DcMotorEx.class, "odoright");
             odopodMiddle = hwMap.get(DcMotorEx.class, "odomid");

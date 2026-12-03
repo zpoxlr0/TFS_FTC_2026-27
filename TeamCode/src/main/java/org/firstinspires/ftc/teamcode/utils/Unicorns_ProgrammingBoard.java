@@ -14,7 +14,7 @@ import org.firstinspires.ftc.teamcode.ShooterPidTuning;
 
 public class Unicorns_ProgrammingBoard {
 
-    private static final double OUTTAKE_INITIAL_SPEED = 0.45;
+    private static final double OUTTAKE_INITIAL_SPEED = 0.57;
     private static final double COUNTERSPIN_INITIAL_SPEED = 0.60;
     private static final double SHOOTER_SPEED_STEP = 0.05;
     private static final double MAX_HUB_VELOCITY = 32767.0;

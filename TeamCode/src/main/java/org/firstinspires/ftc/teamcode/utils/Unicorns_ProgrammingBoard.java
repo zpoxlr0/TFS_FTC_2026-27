@@ -261,20 +261,20 @@ public class Unicorns_ProgrammingBoard {
 //        ShooterPidTuning.outtakeD = 0;
 //        ShooterPidTuning.outtakeF = 0;
 //
-        ShooterPidTuning.outtakeP = 1.3;
-        ShooterPidTuning.outtakeI = 0.11;
+        ShooterPidTuning.outtakeP = 0.18;
+        ShooterPidTuning.outtakeI = 0;
         ShooterPidTuning.outtakeD = 0;
-        ShooterPidTuning.outtakeF = 12.8;
+        ShooterPidTuning.outtakeF = 14.2;
 
 //        ShooterPidTuning.counterspinP = counterspin.p;
 //        ShooterPidTuning.counterspinI = counterspin.i;
 //        ShooterPidTuning.counterspinD = counterspin.d;
 //        ShooterPidTuning.counterspinF = counterspin.f;
 
-        ShooterPidTuning.counterspinP = 1.3;
-        ShooterPidTuning.counterspinI = 0.11;
+        ShooterPidTuning.counterspinP = 0.18;
+        ShooterPidTuning.counterspinI = 0;
         ShooterPidTuning.counterspinD = 0;
-        ShooterPidTuning.counterspinF = 12.5;
+        ShooterPidTuning.counterspinF = 13.6;
 
         ShooterPidTuning.apply = false;
     }

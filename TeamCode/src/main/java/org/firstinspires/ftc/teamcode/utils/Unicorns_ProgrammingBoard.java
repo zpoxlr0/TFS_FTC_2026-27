@@ -145,13 +145,13 @@ public class Unicorns_ProgrammingBoard {
                 (forward + strafe + turn) / scale * speedScale
         );
         leftBackDrive.setPower(
-                (forward - strafe + turn) / scale * speedScale
+                (forward + strafe - turn) / scale * speedScale
         );
         rightFrontDrive.setPower(
                 (forward - strafe - turn) / scale * speedScale
         );
         rightBackDrive.setPower(
-                (forward + strafe - turn) / scale * speedScale
+                (forward - strafe + turn) / scale * speedScale
         );
     }
 

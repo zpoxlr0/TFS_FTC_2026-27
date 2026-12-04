@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 
 import org.firstinspires.ftc.teamcode.utils.SavedPose;
-import org.firstinspires.ftc.teamcode.ShooterPidTuning;
+import org.firstinspires.ftc.teamcode.OBSOLETE_ShooterPidTuning;
 import org.firstinspires.ftc.teamcode.utils.Unicorns_ProgrammingBoard;
 
 @TeleOp(name = "Unicorns TeleOp A", group = "Unicorns Comp OpMode")
@@ -141,13 +141,13 @@ public class Unicorns_TeleOp_A extends LinearOpMode {
                 if (board.adjustCounterspinVelocity(counterspinSteps)) {
                     counterspinAdjustments += counterspinSteps;
                 }
-                if (ShooterPidTuning.apply) {
+                if (OBSOLETE_ShooterPidTuning.apply) {
                     board.applyShooterPidTuning();
-                    ShooterPidTuning.apply = false;
+                    OBSOLETE_ShooterPidTuning.apply = false;
                 }
-                if (ShooterPidTuning.applySpeed) {
-                    double flywheel = ShooterPidTuning.flywheelSpeed;
-                    double counterroller = ShooterPidTuning.counterrollerSpeed;
+                if (OBSOLETE_ShooterPidTuning.applySpeed) {
+                    double flywheel = OBSOLETE_ShooterPidTuning.flywheelSpeed;
+                    double counterroller = OBSOLETE_ShooterPidTuning.counterrollerSpeed;
 
                     if (Double.isFinite(flywheel) && flywheel >= 0 && flywheel <= 1
                             && Double.isFinite(counterroller)
@@ -158,7 +158,7 @@ public class Unicorns_TeleOp_A extends LinearOpMode {
                         shooterSpeedStatus = "Error: both shooter speeds must be between 0 and 1";
                     }
 
-                    ShooterPidTuning.applySpeed = false;
+                    OBSOLETE_ShooterPidTuning.applySpeed = false;
                 }
 
                 board.setOuttake(outtakeOn);

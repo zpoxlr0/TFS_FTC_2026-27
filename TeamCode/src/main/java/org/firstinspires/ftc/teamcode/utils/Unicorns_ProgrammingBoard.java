@@ -4,13 +4,12 @@ import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.IMU;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
-import org.firstinspires.ftc.teamcode.ShooterPidTuning;
+import org.firstinspires.ftc.teamcode.OBSOLETE_ShooterPidTuning;
 
 public class Unicorns_ProgrammingBoard {
 
@@ -261,36 +260,36 @@ public class Unicorns_ProgrammingBoard {
 //        ShooterPidTuning.outtakeD = 0;
 //        ShooterPidTuning.outtakeF = 0;
 //
-        ShooterPidTuning.outtakeP = 0.18;
-        ShooterPidTuning.outtakeI = 0;
-        ShooterPidTuning.outtakeD = 0;
-        ShooterPidTuning.outtakeF = 14.2;
+        OBSOLETE_ShooterPidTuning.outtakeP = 0.18;
+        OBSOLETE_ShooterPidTuning.outtakeI = 0;
+        OBSOLETE_ShooterPidTuning.outtakeD = 0;
+        OBSOLETE_ShooterPidTuning.outtakeF = 14.2;
 
 //        ShooterPidTuning.counterspinP = counterspin.p;
 //        ShooterPidTuning.counterspinI = counterspin.i;
 //        ShooterPidTuning.counterspinD = counterspin.d;
 //        ShooterPidTuning.counterspinF = counterspin.f;
 
-        ShooterPidTuning.counterspinP = 0.18;
-        ShooterPidTuning.counterspinI = 0;
-        ShooterPidTuning.counterspinD = 0;
-        ShooterPidTuning.counterspinF = 13.6;
+        OBSOLETE_ShooterPidTuning.counterspinP = 0.18;
+        OBSOLETE_ShooterPidTuning.counterspinI = 0;
+        OBSOLETE_ShooterPidTuning.counterspinD = 0;
+        OBSOLETE_ShooterPidTuning.counterspinF = 13.6;
 
-        ShooterPidTuning.apply = false;
+        OBSOLETE_ShooterPidTuning.apply = false;
     }
 
     public void applyShooterPidTuning() {
         outtakeMotor.setVelocityPIDFCoefficients(
-                ShooterPidTuning.outtakeP,
-                ShooterPidTuning.outtakeI,
-                ShooterPidTuning.outtakeD,
-                ShooterPidTuning.outtakeF
+                OBSOLETE_ShooterPidTuning.outtakeP,
+                OBSOLETE_ShooterPidTuning.outtakeI,
+                OBSOLETE_ShooterPidTuning.outtakeD,
+                OBSOLETE_ShooterPidTuning.outtakeF
         );
         counterspinMotor.setVelocityPIDFCoefficients(
-                ShooterPidTuning.counterspinP,
-                ShooterPidTuning.counterspinI,
-                ShooterPidTuning.counterspinD,
-                ShooterPidTuning.counterspinF
+                OBSOLETE_ShooterPidTuning.counterspinP,
+                OBSOLETE_ShooterPidTuning.counterspinI,
+                OBSOLETE_ShooterPidTuning.counterspinD,
+                OBSOLETE_ShooterPidTuning.counterspinF
         );
     }
 

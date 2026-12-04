@@ -1,15 +1,20 @@
 package org.firstinspires.ftc.teamcode.utils;
 
+import static com.sun.tools.javac.jvm.ByteCodes.error;
+
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 @TeleOp
 public class kPTuner extends OpMode {
     Flywheel flywheel = new Flywheel();
-    public double kV = 0.01;
-    public double kS = 0.17;
+    public double kV_C = 0.01;
+    public double kV_S = 0.01;
+    public double kS_C = 0.17;
+    public double kS_S = 0.17;
     public double kP = 0.00;
-    public double goalRPM = 2914;
+    public double goalRPM_C = 2914;
+    public double goalRPM_S = 2900;
     double[] increments = {0.000001, 0.00001, 0.0001, 0.001, 0.01};
     int incrementIdx = 4; // Start at 0.001
 
@@ -28,10 +33,12 @@ public class kPTuner extends OpMode {
         }
 
         if (gamepad1.a) {
-            goalRPM = 2914;
+            goalRPM_C = 2914;
+            goalRPM_S = 2914;
         }
         else if (gamepad1.b) { // Might not use
-            goalRPM = 800;
+            goalRPM_C = 800;
+            goalRPM_S = 800;
         }
 
         double currentStep = increments[incrementIdx];
@@ -39,14 +46,19 @@ public class kPTuner extends OpMode {
         if (gamepad1.dpadUpWasPressed()) {kP += currentStep; }
         if (gamepad1.dpadDownWasPressed()) {kP -= currentStep; }
 
-        double feedForward = (kV + goalRPM) + kS;
-        double error = goalRPM - flywheel.getRPM();
-        double feedBack = error * kP;
+        double feedForward_C = (kV_C + goalRPM_C) + kS_C;
+        double error_C = goalRPM_C - flywheel.getRPM();
+        double feedBack_C = error_C * kP;
 
-        flywheel.setMotorPower(feedForward + feedBack);
+        double feedForward_S = (kV_S + goalRPM_S) + kS_S;
+        double error_S = goalRPM_S - flywheel.getRPM();
+        double feedBack_S = error_S * kP;
+
+        flywheel.setMotorPower((feedForward_C + feedBack_C), (feedForward_S + feedBack_S));
 
         telemetry.addData("Step","%.6f",currentStep);
-        telemetry.addData("kV", "%.6f", kV);
+        telemetry.addData("kV_C", "%.6f", kV_C);
+        telemetry.addData("kV_S", "%.6f", kV_S);
         telemetry.addData("RPM", flywheel.getRPM());
         telemetry.addData("Ticks per sec", flywheel.getTicksPerSec());
     }

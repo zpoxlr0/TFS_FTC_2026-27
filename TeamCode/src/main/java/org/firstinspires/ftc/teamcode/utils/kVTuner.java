@@ -6,16 +6,18 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 @TeleOp
 public class kVTuner extends OpMode {
     Flywheel flywheel = new Flywheel();
-    public double kV = 0.01;
-    public double kS = 0.17;
-    public double goalRPM = 2914;
+    public double kV_C = 0.01;
+    public double kV_S = 0.01;
+    public double kS_C = 0.17;
+    public double kS_S = 0.17;
+    public double goalRPM_C = 2914;
+    public double goalRPM_S = 2914;
     double[] increments = {0.000001, 0.00001, 0.0001, 0.001, 0.01};
     int incrementIdx = 3; // Start at 0.001
 
     @Override
     public void init() {
         flywheel.init(hardwareMap);
-
     }
 
     @Override
@@ -27,22 +29,28 @@ public class kVTuner extends OpMode {
         }
 
         if (gamepad1.a) {
-            goalRPM = 1500;
+            goalRPM_C = 1500;
+            goalRPM_S = 1500;
         }
         else if (gamepad1.b) { // Might not use
-            goalRPM = 800;
+            goalRPM_C = 800;
+            goalRPM_S = 800;
         }
 
         double currentStep = increments[incrementIdx];
 
-        if (gamepad1.dpadUpWasPressed()) {kV += currentStep; }
-        if (gamepad1.dpadDownWasPressed()) {kV -= currentStep; }
+        if (gamepad1.dpadUpWasPressed() && gamepad2.a) {kV_C += currentStep; }
+        if (gamepad1.dpadDownWasPressed() && gamepad2.a) {kV_C -= currentStep; }
+        if (gamepad1.dpadUpWasPressed() && gamepad2.b) {kV_S += currentStep; }
+        if (gamepad1.dpadDownWasPressed() && gamepad2.b) {kV_S -= currentStep; }
 
-        double power = (kV * goalRPM) + kS;
-        flywheel.setMotorPower(power);
+        double power_C = (kV_C * goalRPM_C) + kS_C;
+        double power_S = (kV_S * goalRPM_S) + kS_S;
+        flywheel.setMotorPower(power_C, power_S);
 
         telemetry.addData("Step","%.6f",currentStep);
-        telemetry.addData("kV", "%.6f", kV);
+        telemetry.addData("kV_C", "%.6f", kV_C);
+        telemetry.addData("kV_S", "%.6f", kV_S);
         telemetry.addData("RPM", flywheel.getRPM());
         telemetry.addData("Ticks per sec", flywheel.getTicksPerSec());
     }

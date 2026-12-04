@@ -8,7 +8,8 @@ import org.firstinspires.ftc.teamcode.utils.Flywheel;
 @TeleOp
 public class kSTuner extends OpMode {
     Flywheel flywheel = new Flywheel();
-    public double kS = 0.17;
+    public double kS_C = 0.17;
+    public double kS_S = 0.17;
     double[] increments = {0.000001, 0.00001, 0.0001, 0.001, 0.01};
     int incrementIdx = 3; // Start at 0.001
 
@@ -27,12 +28,16 @@ public class kSTuner extends OpMode {
         }
 
         double currentStep = increments[incrementIdx];
-        if (gamepad1.dpadUpWasPressed()) {kS += currentStep; }
-        if (gamepad1.dpadDownWasPressed()) {kS -= currentStep; }
-        flywheel.setMotorPower(kS);
+        if (gamepad1.dpadUpWasPressed() && gamepad1.a) {kS_C += currentStep; }
+        if (gamepad1.dpadDownWasPressed() && gamepad1.a) {kS_C -= currentStep; }
+        if (gamepad1.dpadUpWasPressed() && gamepad1.b) {kS_S += currentStep; }
+        if (gamepad1.dpadDownWasPressed() && gamepad1.b) {kS_S -= currentStep; }
+
+        flywheel.setMotorPower(kS_C, kS_S);
 
         telemetry.addData("Step","%.6f",currentStep);
-        telemetry.addData("kS", "%.6f", kS);
+        telemetry.addData("kS_C", "%.6f", kS_C);
+        telemetry.addData("kS_S", "%.6f", kS_S);
         telemetry.addData("RPM", flywheel.getRPM());
         telemetry.addData("Ticks per sec", flywheel.getTicksPerSec());
     }

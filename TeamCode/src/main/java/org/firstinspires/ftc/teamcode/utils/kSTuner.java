@@ -8,8 +8,8 @@ import org.firstinspires.ftc.teamcode.utils.Flywheel;
 @TeleOp
 public class kSTuner extends OpMode {
     Flywheel flywheel = new Flywheel();
-    public double kS_C = 0.17;
-    public double kS_S = 0.17;
+    public double kS_C = 0.043;
+    public double kS_S = 0.110;
     double[] increments = {0.000001, 0.00001, 0.0001, 0.001, 0.01};
     int incrementIdx = 3; // Start at 0.001
 

@@ -31,6 +31,7 @@ public class Flywheel {
     }
 
     public double getRPM() {
+        // goal getTicksPerSec value: 1360
         return getTicksPerSec() / encoderCPM * 60;
     }
 }

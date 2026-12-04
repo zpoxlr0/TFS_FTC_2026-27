@@ -1,7 +1,5 @@
 package org.firstinspires.ftc.teamcode.utils;
 
-import static com.sun.tools.javac.jvm.ByteCodes.error;
-
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 

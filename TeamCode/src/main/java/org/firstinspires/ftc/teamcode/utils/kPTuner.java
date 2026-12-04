@@ -10,7 +10,8 @@ public class kPTuner extends OpMode {
     public double kV_S = 0.000153;
     public double kS_C = 0.043;
     public double kS_S = 0.110;
-    public double kP = 0.00;
+    public double kP_C = 0.00;
+    public double kP_S = 0.00;
     public double goalRPM_C = 2914;
     public double goalRPM_S = 2900;
     double[] increments = {0.000001, 0.00001, 0.0001, 0.001, 0.01};
@@ -41,26 +42,28 @@ public class kPTuner extends OpMode {
 
         double currentStep = increments[incrementIdx];
 
-        if (gamepad1.dpadUpWasPressed()) {kP += currentStep; }
-        if (gamepad1.dpadDownWasPressed()) {kP -= currentStep; }
+        if (gamepad1.dpadUpWasPressed()) {kP_C += currentStep; }
+        if (gamepad1.dpadDownWasPressed()) {kP_C -= currentStep; }
+        if (gamepad1.xWasPressed()) {kP_C += currentStep; }
+        if (gamepad1.yWasPressed()) {kP_C -= currentStep; }
 
         double feedForward_C = (kV_C + goalRPM_C) + kS_C;
         double error_C = goalRPM_C - flywheel.getCRRPM();
-        double feedBack_C = error_C * kP;
+        double feedBack_C = error_C * kP_C;
 
         double feedForward_S = (kV_S + goalRPM_S) + kS_S;
         double error_S = goalRPM_S - flywheel.getShooterRPM();
-        double feedBack_S = error_S * kP;
+        double feedBack_S = error_S * kP_S;
 
         flywheel.setMotorPower((feedForward_C + feedBack_C), (feedForward_S + feedBack_S));
 
         telemetry.addData("Step","%.6f",currentStep);
-        telemetry.addData("kV_C", "%.6f", kV_C);
-        telemetry.addData("kV_S", "%.6f", kV_S);
+        telemetry.addData("kP_C", "%.6f", kP_C);
+        telemetry.addData("kP_S", "%.6f", kP_S);
+        telemetry.addData("Error_C", error_C);
+        telemetry.addData("Error_S", error_S);
         telemetry.addData("C_RPM", flywheel.getCRRPM());
         telemetry.addData("S_RPM", flywheel.getShooterRPM());
-        telemetry.addData("C_Ticks per sec", flywheel.getCTicksPerSec());
-        telemetry.addData("S_Ticks per sec", flywheel.getSTicksPerSec());
     }
 }
 

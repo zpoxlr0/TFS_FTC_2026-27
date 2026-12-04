@@ -36,7 +36,7 @@ public class kVTuner extends OpMode {
         double currentStep = increments[incrementIdx];
 
         if (gamepad1.dpadUpWasPressed()) {kV += currentStep; }
-        if (gamepad1.dpadLeftWasPressed()) {kV -= currentStep; }
+        if (gamepad1.dpadDownWasPressed()) {kV -= currentStep; }
 
         double power = (kV * goalRPM) + kS;
         flywheel.setMotorPower(power);

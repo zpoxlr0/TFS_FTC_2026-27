@@ -28,7 +28,7 @@ public class kSTuner extends OpMode {
 
         double currentStep = increments[incrementIdx];
         if (gamepad1.dpadUpWasPressed()) {kS += currentStep; }
-        if (gamepad1.dpadLeftWasPressed()) {kS -= currentStep; }
+        if (gamepad1.dpadDownWasPressed()) {kS -= currentStep; }
         flywheel.setMotorPower(kS);
 
         telemetry.addData("Step","%.6f",currentStep);

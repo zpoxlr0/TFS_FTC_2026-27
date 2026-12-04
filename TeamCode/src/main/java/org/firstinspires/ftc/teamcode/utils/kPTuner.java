@@ -8,8 +8,8 @@ public class kPTuner extends OpMode {
     Flywheel flywheel = new Flywheel();
     public double kV_C = 0.01;
     public double kV_S = 0.01;
-    public double kS_C = 0.17;
-    public double kS_S = 0.17;
+    public double kS_C = 0.043;
+    public double kS_S = 0.110;
     public double kP = 0.00;
     public double goalRPM_C = 2914;
     public double goalRPM_S = 2900;

@@ -28,10 +28,10 @@ public class kSTuner extends OpMode {
         }
 
         double currentStep = increments[incrementIdx];
-        if (gamepad1.dpadUpWasPressed() && gamepad1.a) {kS_C += currentStep; }
-        if (gamepad1.dpadDownWasPressed() && gamepad1.a) {kS_C -= currentStep; }
-        if (gamepad1.dpadUpWasPressed() && gamepad1.b) {kS_S += currentStep; }
-        if (gamepad1.dpadDownWasPressed() && gamepad1.b) {kS_S -= currentStep; }
+        if (gamepad1.dpadUpWasPressed()) {kS_C += currentStep; }
+        if (gamepad1.dpadDownWasPressed()) {kS_C -= currentStep; }
+        if (gamepad2.dpadUpWasPressed()) {kS_S += currentStep; }
+        if (gamepad2.dpadDownWasPressed()) {kS_S -= currentStep; }
 
         flywheel.setMotorPower(kS_C, kS_S);
 

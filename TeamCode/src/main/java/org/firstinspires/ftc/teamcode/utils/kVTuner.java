@@ -41,8 +41,8 @@ public class kVTuner extends OpMode {
 
         if (gamepad1.dpadUpWasPressed() && gamepad2.a) {kV_C += currentStep; }
         if (gamepad1.dpadDownWasPressed() && gamepad2.a) {kV_C -= currentStep; }
-        if (gamepad1.dpadUpWasPressed() && gamepad2.b) {kV_S += currentStep; }
-        if (gamepad1.dpadDownWasPressed() && gamepad2.b) {kV_S -= currentStep; }
+        if (gamepad2.dpadUpWasPressed() && gamepad2.b) {kV_S += currentStep; }
+        if (gamepad2.dpadDownWasPressed() && gamepad2.b) {kV_S -= currentStep; }
 
         double power_C = (kV_C * goalRPM_C) + kS_C;
         double power_S = (kV_S * goalRPM_S) + kS_S;

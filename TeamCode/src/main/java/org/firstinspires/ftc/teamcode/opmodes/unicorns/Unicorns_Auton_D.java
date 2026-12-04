@@ -126,10 +126,6 @@ public class Unicorns_Auton_D extends OpMode {
         // Remove an old autonomous pose before beginning a new run.
         SavedPose.clear();
 
-        // Use the shooter PIDF values defined in your programming board.
-        board.loadShooterPidForTuning();
-        board.applyShooterPidTuning();
-
         showConfiguration();
     }
 

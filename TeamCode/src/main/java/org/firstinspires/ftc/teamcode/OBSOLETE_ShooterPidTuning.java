@@ -1,9 +1,6 @@
 package org.firstinspires.ftc.teamcode;
 
-import com.acmerobotics.dashboard.config.Config;
-
-// FYI: You need to enter "Config" menu in FTC Dashboard to edit PIDF values.
-@Config
+// Retained for reference; Unicorns uses ShooterTuning instead.
 public class OBSOLETE_ShooterPidTuning {
     // SHOOTER PID //
     public static double outtakeP, outtakeI, outtakeD, outtakeF;

@@ -3,13 +3,11 @@ package org.firstinspires.ftc.teamcode.utils;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.IMU;
-import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
-import org.firstinspires.ftc.teamcode.OBSOLETE_ShooterPidTuning;
+import org.firstinspires.ftc.teamcode.ShooterTuning;
 
 public class Unicorns_ProgrammingBoard {
 
@@ -39,8 +37,7 @@ public class Unicorns_ProgrammingBoard {
     private CRServo leftIntakeServo;
     private CRServo rightIntakeServo;
 
-    private DcMotorEx outtakeMotor;
-    private DcMotorEx counterspinMotor;
+    private final Flywheel flywheel = new Flywheel();
     private DcMotor intakeMotor;
     private DcMotor transferMotor;
 
@@ -65,21 +62,20 @@ public class Unicorns_ProgrammingBoard {
         rightIntakeServo =
                 hardwareMap.get(CRServo.class, "right_intake_servo");
 
-        outtakeMotor =
-                hardwareMap.get(DcMotorEx.class, "outtake_motor");
-        counterspinMotor =
-                hardwareMap.get(DcMotorEx.class, "counterspin_motor");
+        flywheel.init(hardwareMap);
+        flywheel.setMotorPower(0, 0);
         intakeMotor =
                 hardwareMap.get(DcMotor.class, "intake_motor");
         transferMotor =
                 hardwareMap.get(DcMotor.class, "transfer_motor");
 
         outtakeMaxVelocity = Math.min(MAX_HUB_VELOCITY,
-                outtakeMotor.getMotorType().getAchieveableMaxTicksPerSecondRounded());
+                flywheel.getShooterMaxTicksPerSec());
         counterspinMaxVelocity = Math.min(MAX_HUB_VELOCITY,
-                counterspinMotor.getMotorType().getAchieveableMaxTicksPerSecondRounded());
+                flywheel.getCounterrollerMaxTicksPerSec());
         outtakeTargetVelocity = (int) (OUTTAKE_INITIAL_SPEED * outtakeMaxVelocity);
         counterspinTargetVelocity = (int) (COUNTERSPIN_INITIAL_SPEED * counterspinMaxVelocity);
+        applyShooterTuning();
 
         // Preserved from your original ProgrammingBoard.
         leftFrontDrive.setDirection(DcMotor.Direction.REVERSE);
@@ -88,7 +84,6 @@ public class Unicorns_ProgrammingBoard {
         rightFrontDrive.setDirection(DcMotor.Direction.FORWARD);
         rightBackDrive.setDirection(DcMotor.Direction.REVERSE);
 
-        outtakeMotor.setDirection(DcMotor.Direction.REVERSE);
         transferMotor.setDirection(DcMotor.Direction.REVERSE);
 
         stop();
@@ -106,8 +101,6 @@ public class Unicorns_ProgrammingBoard {
             motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         }
 
-        outtakeMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        counterspinMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         intakeMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         transferMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
@@ -193,9 +186,15 @@ public class Unicorns_ProgrammingBoard {
         setIntake(intakeOn, false);
     }
 
+    // Call every loop while enabled so Flywheel can update its feedback.
     public void setOuttake(boolean outtakeOn) {
-        outtakeMotor.setVelocity(outtakeOn ? outtakeTargetVelocity : 0.0);
-        counterspinMotor.setVelocity(outtakeOn ? counterspinTargetVelocity : 0.0);
+        if (outtakeOn) {
+            flywheel.setMotorRPM(
+                    flywheel.ticksPerSecToRPM(counterspinTargetVelocity),
+                    flywheel.ticksPerSecToRPM(outtakeTargetVelocity));
+        } else {
+            flywheel.setMotorPower(0, 0);
+        }
     }
 
     public boolean adjustOuttakeVelocity(int steps) {
@@ -222,9 +221,6 @@ public class Unicorns_ProgrammingBoard {
 
         outtakeTargetVelocity = flywheel * outtakeMaxVelocity;
         counterspinTargetVelocity = counterroller * counterspinMaxVelocity;
-
-        outtakeMotor.setVelocity(outtakeTargetVelocity);
-        counterspinMotor.setVelocity(counterspinTargetVelocity);
     }
 
     public double getOuttakeTargetVelocity() {
@@ -232,7 +228,7 @@ public class Unicorns_ProgrammingBoard {
     }
 
     public double getOuttakeVelocity() {
-        return outtakeMotor.getVelocity();
+        return flywheel.getSTicksPerSec();
     }
 
     public double getCounterspinTargetVelocity() {
@@ -240,57 +236,24 @@ public class Unicorns_ProgrammingBoard {
     }
 
     public double getCounterspinVelocity() {
-        return counterspinMotor.getVelocity();
+        return flywheel.getCTicksPerSec();
     }
 
-    public void loadShooterPidForTuning() {
-        PIDFCoefficients outtake =
-                outtakeMotor.getPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER);
-        PIDFCoefficients counterspin =
-                counterspinMotor.getPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER);
-
-        // TODO: Change these values to the actual PIDF constants when we find them.
-//        ShooterPidTuning.outtakeP = outtake.p;
-//        ShooterPidTuning.outtakeI = outtake.i;
-//        ShooterPidTuning.outtakeD = outtake.d;
-//        ShooterPidTuning.outtakeF = outtake.f;
-
-//        ShooterPidTuning.outtakeP = 15;
-//        ShooterPidTuning.outtakeI = 2.7;
-//        ShooterPidTuning.outtakeD = 0;
-//        ShooterPidTuning.outtakeF = 0;
-//
-        OBSOLETE_ShooterPidTuning.outtakeP = 0.18;
-        OBSOLETE_ShooterPidTuning.outtakeI = 0;
-        OBSOLETE_ShooterPidTuning.outtakeD = 0;
-        OBSOLETE_ShooterPidTuning.outtakeF = 14.2;
-
-//        ShooterPidTuning.counterspinP = counterspin.p;
-//        ShooterPidTuning.counterspinI = counterspin.i;
-//        ShooterPidTuning.counterspinD = counterspin.d;
-//        ShooterPidTuning.counterspinF = counterspin.f;
-
-        OBSOLETE_ShooterPidTuning.counterspinP = 0.18;
-        OBSOLETE_ShooterPidTuning.counterspinI = 0;
-        OBSOLETE_ShooterPidTuning.counterspinD = 0;
-        OBSOLETE_ShooterPidTuning.counterspinF = 13.6;
-
-        OBSOLETE_ShooterPidTuning.apply = false;
-    }
-
-    public void applyShooterPidTuning() {
-        outtakeMotor.setVelocityPIDFCoefficients(
-                OBSOLETE_ShooterPidTuning.outtakeP,
-                OBSOLETE_ShooterPidTuning.outtakeI,
-                OBSOLETE_ShooterPidTuning.outtakeD,
-                OBSOLETE_ShooterPidTuning.outtakeF
-        );
-        counterspinMotor.setVelocityPIDFCoefficients(
-                OBSOLETE_ShooterPidTuning.counterspinP,
-                OBSOLETE_ShooterPidTuning.counterspinI,
-                OBSOLETE_ShooterPidTuning.counterspinD,
-                OBSOLETE_ShooterPidTuning.counterspinF
-        );
+    public void applyShooterTuning() {
+        double[] gains = {ShooterTuning.outtakeKV, ShooterTuning.outtakeKS,
+                ShooterTuning.outtakeKP, ShooterTuning.counterspinKV,
+                ShooterTuning.counterspinKS, ShooterTuning.counterspinKP};
+        for (double gain : gains) {
+            if (!Double.isFinite(gain) || gain < 0) {
+                throw new IllegalArgumentException("Shooter gains must be finite and nonnegative");
+            }
+        }
+        flywheel.kV_S = gains[0];
+        flywheel.kS_S = gains[1];
+        flywheel.kP_S = gains[2];
+        flywheel.kV_C = gains[3];
+        flywheel.kS_C = gains[4];
+        flywheel.kP_C = gains[5];
     }
 
     public void setTransfer(boolean transferOn, boolean reverse) {
@@ -380,9 +343,9 @@ public class Unicorns_ProgrammingBoard {
 
     public void reportShooterTelemetry(Telemetry telemetry) {
         telemetry.addData("Outtake target (ticks/s)", "%.1f", outtakeTargetVelocity);
-        telemetry.addData("Outtake velocity (ticks/s)", "%.1f", outtakeMotor.getVelocity());
+        telemetry.addData("Outtake velocity (ticks/s)", "%.1f", getOuttakeVelocity());
         telemetry.addData("Counterspin target (ticks/s)", "%.1f", counterspinTargetVelocity);
-        telemetry.addData("Counterspin velocity (ticks/s)", "%.1f", counterspinMotor.getVelocity());
+        telemetry.addData("Counterspin velocity (ticks/s)", "%.1f", getCounterspinVelocity());
     }
 
     public void stop() {

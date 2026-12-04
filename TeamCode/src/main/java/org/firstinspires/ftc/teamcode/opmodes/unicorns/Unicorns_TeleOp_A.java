@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 
 import org.firstinspires.ftc.teamcode.utils.SavedPose;
-import org.firstinspires.ftc.teamcode.OBSOLETE_ShooterPidTuning;
+import org.firstinspires.ftc.teamcode.ShooterTuning;
 import org.firstinspires.ftc.teamcode.utils.Unicorns_ProgrammingBoard;
 
 @TeleOp(name = "Unicorns TeleOp A", group = "Unicorns Comp OpMode")
@@ -26,7 +26,6 @@ public class Unicorns_TeleOp_A extends LinearOpMode {
     public void runOpMode() {
 
         board.init(hardwareMap);
-        board.loadShooterPidForTuning();
 
         try {
 
@@ -79,6 +78,7 @@ public class Unicorns_TeleOp_A extends LinearOpMode {
             int outtakeAdjustments = 0;
             int counterspinAdjustments = 0;
             String shooterSpeedStatus = "No Dashboard speed update yet";
+            String shooterTuningStatus = "Using shooter tuning from Dashboard";
 
             // MAIN TELEOP LOOP
             while (opModeIsActive()) {
@@ -141,13 +141,18 @@ public class Unicorns_TeleOp_A extends LinearOpMode {
                 if (board.adjustCounterspinVelocity(counterspinSteps)) {
                     counterspinAdjustments += counterspinSteps;
                 }
-                if (OBSOLETE_ShooterPidTuning.apply) {
-                    board.applyShooterPidTuning();
-                    OBSOLETE_ShooterPidTuning.apply = false;
+                if (ShooterTuning.apply) {
+                    try {
+                        board.applyShooterTuning();
+                        shooterTuningStatus = "Dashboard gains applied";
+                    } catch (IllegalArgumentException e) {
+                        shooterTuningStatus = "Error: " + e.getMessage();
+                    }
+                    ShooterTuning.apply = false;
                 }
-                if (OBSOLETE_ShooterPidTuning.applySpeed) {
-                    double flywheel = OBSOLETE_ShooterPidTuning.flywheelSpeed;
-                    double counterroller = OBSOLETE_ShooterPidTuning.counterrollerSpeed;
+                if (ShooterTuning.applySpeed) {
+                    double flywheel = ShooterTuning.flywheelSpeed;
+                    double counterroller = ShooterTuning.counterrollerSpeed;
 
                     if (Double.isFinite(flywheel) && flywheel >= 0 && flywheel <= 1
                             && Double.isFinite(counterroller)
@@ -158,7 +163,7 @@ public class Unicorns_TeleOp_A extends LinearOpMode {
                         shooterSpeedStatus = "Error: both shooter speeds must be between 0 and 1";
                     }
 
-                    OBSOLETE_ShooterPidTuning.applySpeed = false;
+                    ShooterTuning.applySpeed = false;
                 }
 
                 board.setOuttake(outtakeOn);
@@ -211,6 +216,8 @@ public class Unicorns_TeleOp_A extends LinearOpMode {
 
                 telemetry.addData("Flywheel net adjustments", "%+d", outtakeAdjustments);
                 telemetry.addData("Counterroller net adjustments", "%+d", counterspinAdjustments);
+                telemetry.addData("Shooter tuning", shooterTuningStatus);
+                telemetry.addData("Shooter speed", shooterSpeedStatus);
                 board.reportTelemetry(telemetry);
                 telemetry.update();
 
@@ -241,6 +248,7 @@ public class Unicorns_TeleOp_A extends LinearOpMode {
                 }
 
                 packet.put("Shooter speed status", shooterSpeedStatus);
+                packet.put("Shooter tuning status", shooterTuningStatus);
                 packet.put("outtakeTarget", outtakeOn ? board.getOuttakeTargetVelocity() : 0);
                 packet.put("outtakeActual", board.getOuttakeVelocity());
                 packet.put("counterspinTarget", outtakeOn ? board.getCounterspinTargetVelocity() : 0);

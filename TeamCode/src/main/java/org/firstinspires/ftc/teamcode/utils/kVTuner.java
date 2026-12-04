@@ -6,8 +6,8 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 @TeleOp
 public class kVTuner extends OpMode {
     Flywheel flywheel = new Flywheel();
-    public double kV_C = 0.000327;
-    public double kV_S = 0.000153;
+    public double kV_C = 0.000157;
+    public double kV_S = 0.000145;
     public double kS_C = 0.043;
     public double kS_S = 0.110;
     public double goalRPM_C = 2914;

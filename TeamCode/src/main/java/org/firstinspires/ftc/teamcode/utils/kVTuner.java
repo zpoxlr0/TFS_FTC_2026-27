@@ -29,8 +29,8 @@ public class kVTuner extends OpMode {
         }
 
         if (gamepad1.a) {
-            goalRPM_C = 1500;
-            goalRPM_S = 1500;
+            goalRPM_C = 2914;
+            goalRPM_S = 2914;
         }
         else if (gamepad1.b) { // Might not use
             goalRPM_C = 800;
@@ -51,8 +51,10 @@ public class kVTuner extends OpMode {
         telemetry.addData("Step","%.6f",currentStep);
         telemetry.addData("kV_C", "%.6f", kV_C);
         telemetry.addData("kV_S", "%.6f", kV_S);
-        telemetry.addData("RPM", flywheel.getRPM());
-        telemetry.addData("Ticks per sec", flywheel.getTicksPerSec());
+        telemetry.addData("C_RPM", flywheel.getCRRPM());
+        telemetry.addData("S_RPM", flywheel.getShooterRPM());
+        telemetry.addData("C_Ticks per sec", flywheel.getCTicksPerSec());
+        telemetry.addData("S_Ticks per sec", flywheel.getSTicksPerSec());
     }
 }
 

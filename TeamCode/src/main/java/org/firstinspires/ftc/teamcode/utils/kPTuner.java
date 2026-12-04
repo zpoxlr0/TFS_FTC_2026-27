@@ -45,11 +45,11 @@ public class kPTuner extends OpMode {
         if (gamepad1.dpadDownWasPressed()) {kP -= currentStep; }
 
         double feedForward_C = (kV_C + goalRPM_C) + kS_C;
-        double error_C = goalRPM_C - flywheel.getRPM();
+        double error_C = goalRPM_C - flywheel.getCRRPM();
         double feedBack_C = error_C * kP;
 
         double feedForward_S = (kV_S + goalRPM_S) + kS_S;
-        double error_S = goalRPM_S - flywheel.getRPM();
+        double error_S = goalRPM_S - flywheel.getShooterRPM();
         double feedBack_S = error_S * kP;
 
         flywheel.setMotorPower((feedForward_C + feedBack_C), (feedForward_S + feedBack_S));
@@ -57,8 +57,10 @@ public class kPTuner extends OpMode {
         telemetry.addData("Step","%.6f",currentStep);
         telemetry.addData("kV_C", "%.6f", kV_C);
         telemetry.addData("kV_S", "%.6f", kV_S);
-        telemetry.addData("RPM", flywheel.getRPM());
-        telemetry.addData("Ticks per sec", flywheel.getTicksPerSec());
+        telemetry.addData("C_RPM", flywheel.getCRRPM());
+        telemetry.addData("S_RPM", flywheel.getShooterRPM());
+        telemetry.addData("C_Ticks per sec", flywheel.getCTicksPerSec());
+        telemetry.addData("S_Ticks per sec", flywheel.getSTicksPerSec());
     }
 }
 

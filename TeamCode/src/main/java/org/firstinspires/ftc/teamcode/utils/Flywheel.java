@@ -26,12 +26,19 @@ public class Flywheel {
         shooter.setPower(shooterPower);
     }
 
-    public double getTicksPerSec() {
+    public double getCTicksPerSec() {
         return counterroller.getVelocity();
     }
+    public double getSTicksPerSec() {
+        return shooter.getVelocity();
+    }
 
-    public double getRPM() {
+    public double getCRRPM() {
+        return getCTicksPerSec() / encoderCPM * 60;
+    }
+
+    public double getShooterRPM() {
         // goal getTicksPerSec value: 1360
-        return getTicksPerSec() / encoderCPM * 60;
+        return getSTicksPerSec() / encoderCPM * 60;
     }
 }

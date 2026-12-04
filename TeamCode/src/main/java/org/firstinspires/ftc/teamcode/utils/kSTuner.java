@@ -38,7 +38,9 @@ public class kSTuner extends OpMode {
         telemetry.addData("Step","%.6f",currentStep);
         telemetry.addData("kS_C", "%.6f", kS_C);
         telemetry.addData("kS_S", "%.6f", kS_S);
-        telemetry.addData("RPM", flywheel.getRPM());
-        telemetry.addData("Ticks per sec", flywheel.getTicksPerSec());
+        telemetry.addData("C_RPM", flywheel.getCRRPM());
+        telemetry.addData("S_RPM", flywheel.getShooterRPM());
+        telemetry.addData("C_Ticks per sec", flywheel.getCTicksPerSec());
+        telemetry.addData("S_Ticks per sec", flywheel.getSTicksPerSec());
     }
 }

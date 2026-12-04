@@ -14,8 +14,8 @@ public class Flywheel {
     private double kV, kS, kP;
 
     public void init(HardwareMap hwMap) {
-        counterroller = hwMap.get(DcMotorEx.class, "outtake_motor");
-        shooter = hwMap.get(DcMotorEx.class, "counterspin_motor");
+        counterroller = hwMap.get(DcMotorEx.class, "counterspin_motor");
+        shooter = hwMap.get(DcMotorEx.class, "outtake_motor");
         counterroller.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         shooter.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         shooter.setDirection(DcMotor.Direction.REVERSE);

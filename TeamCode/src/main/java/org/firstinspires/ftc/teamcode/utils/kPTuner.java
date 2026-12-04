@@ -44,8 +44,8 @@ public class kPTuner extends OpMode {
 
         if (gamepad1.dpadUpWasPressed()) {kP_C += currentStep; }
         if (gamepad1.dpadDownWasPressed()) {kP_C -= currentStep; }
-        if (gamepad1.xWasPressed()) {kP_C += currentStep; }
-        if (gamepad1.yWasPressed()) {kP_C -= currentStep; }
+        if (gamepad1.xWasPressed()) {kP_S += currentStep; }
+        if (gamepad1.yWasPressed()) {kP_S -= currentStep; }
 
         double feedForward_C = (kV_C + goalRPM_C) + kS_C;
         double error_C = goalRPM_C - flywheel.getCRRPM();

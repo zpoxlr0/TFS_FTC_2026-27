@@ -8,7 +8,7 @@ public class kVTuner extends OpMode {
     Flywheel flywheel = new Flywheel();
     public double kV = 0.01;
     public double kS = 0.17;
-    public double goalRPM = 1500;
+    public double goalRPM = 2914;
     double[] increments = {0.000001, 0.00001, 0.0001, 0.001, 0.01};
     int incrementIdx = 3; // Start at 0.001
 

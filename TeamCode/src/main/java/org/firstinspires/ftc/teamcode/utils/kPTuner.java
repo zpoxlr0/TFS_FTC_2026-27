@@ -9,7 +9,7 @@ public class kPTuner extends OpMode {
     public double kV = 0.01;
     public double kS = 0.17;
     public double kP = 0.00;
-    public double goalRPM = 1500;
+    public double goalRPM = 2914;
     double[] increments = {0.000001, 0.00001, 0.0001, 0.001, 0.01};
     int incrementIdx = 4; // Start at 0.001
 
@@ -28,7 +28,7 @@ public class kPTuner extends OpMode {
         }
 
         if (gamepad1.a) {
-            goalRPM = 1500;
+            goalRPM = 2914;
         }
         else if (gamepad1.b) { // Might not use
             goalRPM = 800;

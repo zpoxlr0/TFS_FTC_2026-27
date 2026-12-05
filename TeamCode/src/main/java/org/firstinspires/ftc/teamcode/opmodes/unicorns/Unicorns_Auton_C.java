@@ -53,9 +53,6 @@ public class Unicorns_Auton_C extends OpMode {
         driveTo = new DriveTo(board);
         SavedPose.clear();
 
-        board.loadShooterPidForTuning();
-        board.applyShooterPidTuning();
-
         telemetry.addData(
                 "Setup",
                 pointsAreSet() ? "Coordinates set" : "Fill START and POINT_B"

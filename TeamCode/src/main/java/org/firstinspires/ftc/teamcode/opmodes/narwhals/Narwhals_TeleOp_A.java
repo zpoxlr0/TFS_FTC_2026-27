@@ -135,6 +135,13 @@ public class Narwhals_TeleOp_A extends OpMode {
         // Right bumper runs launcher and feeds once it reaches speed.
         launch();
 
+        // transfer servo reverse code that i made in 30 seconds
+        if (gamepad1.x) {
+            transferServo.setPower(-1);
+        } else if (!gamepad1.right_bumper) {
+            transferServo.setPower(0);
+        }
+
         intakePower = Math.max(-1.0, Math.min(1.0, intakePower));
 
         intakeMotor.setPower(intakePower);

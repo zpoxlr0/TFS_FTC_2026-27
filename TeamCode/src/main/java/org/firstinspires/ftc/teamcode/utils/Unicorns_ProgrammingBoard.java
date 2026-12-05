@@ -195,20 +195,26 @@ public class Unicorns_ProgrammingBoard {
 
     public boolean adjustOuttakeVelocity(int steps) {
         double previousVelocity = outtakeTargetVelocity;
-        outtakeTargetVelocity = Math.max(0, Math.min(OUTTAKE_INITIAL_SPEED + (steps * SHOOTER_SPEED_STEP), outtakeMaxVelocity));
+        outtakeTargetVelocity = Math.max(0, Math.min(previousVelocity + (steps * SHOOTER_SPEED_STEP), outtakeMaxVelocity));
         return outtakeTargetVelocity != previousVelocity;
     }
 
     public boolean adjustCounterspinVelocity(int steps) {
         double previousVelocity = counterspinTargetVelocity;
-        counterspinTargetVelocity = Math.max(0, Math.min(COUNTERSPIN_INITIAL_SPEED + (steps * SHOOTER_SPEED_STEP), counterspinMaxVelocity));
+        counterspinTargetVelocity = Math.max(0, Math.min(previousVelocity + (steps * SHOOTER_SPEED_STEP), counterspinMaxVelocity));
         return counterspinTargetVelocity != previousVelocity;
     }
 
     // FTC dashboard adjustments //
-    public void setShooterSpeedFractions(double flywheel, double counterroller) {
-        outtakeTargetVelocity = flywheel;
-        counterspinTargetVelocity = counterroller;
+    public void setShooterSpeedRPMs(double flywheel, double counterroller) {
+        if (Double.isFinite(flywheel) && flywheel >= 0 && flywheel <= 6000
+                && Double.isFinite(counterroller)
+                && counterroller >= 0 && counterroller <= 6000) {
+            outtakeTargetVelocity = flywheel;
+            counterspinTargetVelocity = counterroller;
+        } else {
+            throw new IllegalArgumentException("Shooter speeds must be between 0 and 6000 RPM");
+        }
     }
 
     public double getOuttakeTargetVelocity() {

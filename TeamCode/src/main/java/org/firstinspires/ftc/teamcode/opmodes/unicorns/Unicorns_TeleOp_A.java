@@ -157,7 +157,7 @@ public class Unicorns_TeleOp_A extends LinearOpMode {
                     if (Double.isFinite(flywheel) && flywheel >= 0 && flywheel <= 6000
                             && Double.isFinite(counterroller)
                             && counterroller >= 0 && counterroller <= 6000) {
-                        board.setShooterSpeedFractions(flywheel, counterroller);
+                        board.setShooterSpeedRPMs(flywheel, counterroller);
                         shooterSpeedStatus = "Dashboard speeds applied";
                     } else {
                         shooterSpeedStatus = "Error: both shooter speeds must be between 0 and 6000";

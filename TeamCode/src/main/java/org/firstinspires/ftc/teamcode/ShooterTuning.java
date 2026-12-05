@@ -13,9 +13,9 @@ public class ShooterTuning {
     public static double counterspinKS = 0.043;
     public static double counterspinKP = 0.00001;
 
-    // Fractions of the configured motors' maximum velocity.
-    public static double flywheelSpeed = 0.63;
-    public static double counterrollerSpeed = 0.15;
+    // RPM of the configured motors' target velocities.
+    public static double flywheelSpeed = 2914;
+    public static double counterrollerSpeed = 2914;
 
     // Set true in Dashboard to apply the displayed values once.
     public static boolean apply = false;

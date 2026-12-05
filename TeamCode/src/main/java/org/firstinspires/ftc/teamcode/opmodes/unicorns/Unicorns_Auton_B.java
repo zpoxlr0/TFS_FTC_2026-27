@@ -132,7 +132,7 @@ public class Unicorns_Auton_B extends OpMode {
 
         telemetry.addLine("DPAD up/down for selecting setting");
         telemetry.addLine("DPAD left/right for adjusting value");
-        telemetry.addLine("Shooter adjust: each 0.1 = one 5% max-speed step");
+        telemetry.addLine("Shooter adjust: each 0.1 = one 100 RPM step");
         telemetry.addLine("-----------------------------------");
         telemetry.addData("Setting number", "%d / %d", TUNABLE_SETTING + 1, TUNABLES.length);
         telemetry.addData(selected, "%.1f", value);

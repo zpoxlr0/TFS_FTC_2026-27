@@ -11,9 +11,9 @@ import org.firstinspires.ftc.teamcode.ShooterTuning;
 
 public class Unicorns_ProgrammingBoard {
 
-    private static final double OUTTAKE_INITIAL_SPEED = 0.57;
-    private static final double COUNTERSPIN_INITIAL_SPEED = 0.60;
-    private static final double SHOOTER_SPEED_STEP = 0.05;
+    private static final double OUTTAKE_INITIAL_SPEED = 2914;
+    private static final double COUNTERSPIN_INITIAL_SPEED = 2914;
+    private static final double SHOOTER_SPEED_STEP = 100;
     private static final double MAX_HUB_VELOCITY = 32767.0;
 
     // Replace null after identifying the direction the broad REV-logo face points.
@@ -69,12 +69,10 @@ public class Unicorns_ProgrammingBoard {
         transferMotor =
                 hardwareMap.get(DcMotor.class, "transfer_motor");
 
-        outtakeMaxVelocity = Math.min(MAX_HUB_VELOCITY,
-                flywheel.getShooterMaxTicksPerSec());
-        counterspinMaxVelocity = Math.min(MAX_HUB_VELOCITY,
-                flywheel.getCounterrollerMaxTicksPerSec());
-        outtakeTargetVelocity = (int) (OUTTAKE_INITIAL_SPEED * outtakeMaxVelocity);
-        counterspinTargetVelocity = (int) (COUNTERSPIN_INITIAL_SPEED * counterspinMaxVelocity);
+        outtakeMaxVelocity = 6000; // hardcoded intentionally as we are now in RPM and not ticks per second.
+        counterspinMaxVelocity = 6000;
+        outtakeTargetVelocity = OUTTAKE_INITIAL_SPEED;
+        counterspinTargetVelocity = COUNTERSPIN_INITIAL_SPEED;
         applyShooterTuning();
 
         // Preserved from your original ProgrammingBoard.
@@ -101,7 +99,7 @@ public class Unicorns_ProgrammingBoard {
             motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         }
 
-        intakeMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        intakeMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER); // using this mode now due to custom PID.
         transferMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
         IMU imu = null;
@@ -189,9 +187,7 @@ public class Unicorns_ProgrammingBoard {
     // Call every loop while enabled so Flywheel can update its feedback.
     public void setOuttake(boolean outtakeOn) {
         if (outtakeOn) {
-            flywheel.setMotorRPM(
-                    flywheel.ticksPerSecToRPM(counterspinTargetVelocity),
-                    flywheel.ticksPerSecToRPM(outtakeTargetVelocity));
+            flywheel.setMotorRPM(counterspinTargetVelocity, outtakeTargetVelocity);
         } else {
             flywheel.setMotorPower(0, 0);
         }
@@ -199,28 +195,20 @@ public class Unicorns_ProgrammingBoard {
 
     public boolean adjustOuttakeVelocity(int steps) {
         double previousVelocity = outtakeTargetVelocity;
-        outtakeTargetVelocity = Math.max(0, Math.min(outtakeMaxVelocity,
-                outtakeTargetVelocity + steps * SHOOTER_SPEED_STEP * outtakeMaxVelocity));
+        outtakeTargetVelocity = Math.max(0, Math.min(OUTTAKE_INITIAL_SPEED + (steps * SHOOTER_SPEED_STEP), outtakeMaxVelocity));
         return outtakeTargetVelocity != previousVelocity;
     }
 
     public boolean adjustCounterspinVelocity(int steps) {
         double previousVelocity = counterspinTargetVelocity;
-        counterspinTargetVelocity = Math.max(0, Math.min(counterspinMaxVelocity,
-                counterspinTargetVelocity + steps * SHOOTER_SPEED_STEP * counterspinMaxVelocity));
+        counterspinTargetVelocity = Math.max(0, Math.min(COUNTERSPIN_INITIAL_SPEED + (steps * SHOOTER_SPEED_STEP), counterspinMaxVelocity));
         return counterspinTargetVelocity != previousVelocity;
     }
 
     // FTC dashboard adjustments //
     public void setShooterSpeedFractions(double flywheel, double counterroller) {
-        if (!Double.isFinite(flywheel) || flywheel < 0 || flywheel > 1
-                || !Double.isFinite(counterroller)
-                || counterroller < 0 || counterroller > 1) {
-            throw new IllegalArgumentException("Shooter speeds must be between 0 and 1");
-        }
-
-        outtakeTargetVelocity = flywheel * outtakeMaxVelocity;
-        counterspinTargetVelocity = counterroller * counterspinMaxVelocity;
+        outtakeTargetVelocity = flywheel;
+        counterspinTargetVelocity = counterroller;
     }
 
     public double getOuttakeTargetVelocity() {
@@ -228,7 +216,7 @@ public class Unicorns_ProgrammingBoard {
     }
 
     public double getOuttakeVelocity() {
-        return flywheel.getSTicksPerSec();
+        return flywheel.getShooterRPM();
     }
 
     public double getCounterspinTargetVelocity() {
@@ -236,7 +224,7 @@ public class Unicorns_ProgrammingBoard {
     }
 
     public double getCounterspinVelocity() {
-        return flywheel.getCTicksPerSec();
+        return flywheel.getCRRPM();
     }
 
     public void applyShooterTuning() {
@@ -342,10 +330,10 @@ public class Unicorns_ProgrammingBoard {
     }
 
     public void reportShooterTelemetry(Telemetry telemetry) {
-        telemetry.addData("Outtake target (ticks/s)", "%.1f", outtakeTargetVelocity);
-        telemetry.addData("Outtake velocity (ticks/s)", "%.1f", getOuttakeVelocity());
-        telemetry.addData("Counterspin target (ticks/s)", "%.1f", counterspinTargetVelocity);
-        telemetry.addData("Counterspin velocity (ticks/s)", "%.1f", getCounterspinVelocity());
+        telemetry.addData("Outtake target (RPM)", "%.1f", outtakeTargetVelocity);
+        telemetry.addData("Outtake velocity (RPM)", "%.1f", getOuttakeVelocity());
+        telemetry.addData("Counterspin target (RPM)", "%.1f", counterspinTargetVelocity);
+        telemetry.addData("Counterspin velocity (RPM)", "%.1f", getCounterspinVelocity());
     }
 
     public void stop() {

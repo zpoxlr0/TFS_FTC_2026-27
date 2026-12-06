@@ -81,7 +81,7 @@ public class Narwhals_Auton_A extends OpMode {
      * We use the minimum velocity in the launch() function to only run the
      * transfer servo when the motor is spinning fast enough to make a throw.
      */
-    public final int LAUNCHER_TARGET_VELOCITY = 1500;
+    public final int LAUNCHER_TARGET_VELOCITY = 1800;
     public final int LAUNCHER_MIN_VELOCITY = 1400;
 
     /*

@@ -52,11 +52,12 @@ public class Flywheel {
                 ? 0.0
                 : kV_S * shooterRPM + kS_S + kP_S * shooterError;
 
-        double voltageScale = getVoltageScale();
-        setMotorPower(
-                clampPower(counterrollerPower * voltageScale),
-                clampPower(shooterPower * voltageScale)
-        );
+//        double voltageScale = getVoltageScale();
+//        setMotorPower(
+//                clampPower(counterrollerPower * voltageScale),
+//                clampPower(shooterPower * voltageScale)
+//        );
+        setMotorPower(counterrollerPower, shooterPower);
     }
 
     private double getVoltageScale() {

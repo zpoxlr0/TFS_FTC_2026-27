@@ -6,7 +6,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
 
 public class Flywheel {
-    private static final double REFERENCE_VOLTAGE = 12.5;
+    private static final double REFERENCE_VOLTAGE = 11.8;
     private static final double ENCODER_TICKS_PER_REVOLUTION = 28.0;
 
     private DcMotorEx counterroller;

@@ -15,6 +15,10 @@ public class Unicorns_Auton_C extends OpMode {
     private static final double[] START =
             {-63.0, 17.0, 0};
 
+    // Waypoint to the left of the hive; set X and Y on the test field.
+    private static final double[] POINT_A =
+            {Double.NaN, Double.NaN, 0};
+
     private static final double[] POINT_B =
             {47.0, 63.0, 0};
 
@@ -30,6 +34,7 @@ public class Unicorns_Auton_C extends OpMode {
 
     private enum State {
         SHOOT,
+        GOTO_A,
         GOTO_B,
         LEFT_STRAFE,
         PARKED,
@@ -54,7 +59,7 @@ public class Unicorns_Auton_C extends OpMode {
 
         telemetry.addData(
                 "Setup",
-                pointsAreSet() ? "Coordinates set" : "Fill START and POINT_B"
+                pointsAreSet() ? "Coordinates set" : "Fill START, POINT_A, and POINT_B"
         );
         telemetry.update();
     }
@@ -117,12 +122,28 @@ public class Unicorns_Auton_C extends OpMode {
 
                     // Set this target ONCE.
                     driveTo.setTargetPosition(
-                            POINT_B,
+                            POINT_A,
                             DRIVE_SPEED,
                             true
                     );
 
+                    state = State.GOTO_A;
+                }
+                break;
+
+            case GOTO_A:
+                driveTo.updateDrive();
+
+                if (driveTo.hasReachedTarget()) {
+                    driveTo.setTargetPosition(
+                            POINT_B,
+                            DRIVE_SPEED,
+                            true
+                    );
                     state = State.GOTO_B;
+
+                } else if (!driveTo.isBusy()) {
+                    fail("DriveTo failed: " + driveTo.getStatus());
                 }
                 break;
 
@@ -159,6 +180,10 @@ public class Unicorns_Auton_C extends OpMode {
 
     private boolean pointsAreSet() {
         for (double value : START) {
+            if (!Double.isFinite(value)) return false;
+        }
+
+        for (double value : POINT_A) {
             if (!Double.isFinite(value)) return false;
         }
 

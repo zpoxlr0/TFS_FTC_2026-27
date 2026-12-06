@@ -13,10 +13,10 @@ public class Unicorns_Auton_C extends OpMode {
 
     // Robot-center coordinates: {X, Y, heading}.
     private static final double[] START =
-            {Double.NaN, Double.NaN, 0};
+            {-63.0, 17.0, 0};
 
     private static final double[] POINT_B =
-            {Double.NaN, Double.NaN, 0};
+            {47.0, 63.0, 0};
 
     // Starting values to tune.
     private static final double SPIN_UP_SECONDS = 2.0;

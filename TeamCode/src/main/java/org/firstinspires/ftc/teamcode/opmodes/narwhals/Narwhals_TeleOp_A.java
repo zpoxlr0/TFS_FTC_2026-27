@@ -46,7 +46,7 @@ public class Narwhals_TeleOp_A extends OpMode {
     private CRServo leftIntake;
     private CRServo rightIntake;
 
-    private static final int LAUNCHER_TARGET_VELOCITY = 1500; //test
+    private static final int LAUNCHER_TARGET_VELOCITY = 1800; //test
     private static final int LAUNCHER_MIN_VELOCITY = 1400;
 
     private double frontLeftPower;
@@ -133,16 +133,12 @@ public class Narwhals_TeleOp_A extends OpMode {
 
         // Right trigger intakes; left trigger reverses.
         intakePower = gamepad1.right_trigger - gamepad1.left_trigger;
-
+        if (gamepad1.x) {
+            outtakeMotor.setVelocity(intakePower);
+            transferServo.setPower(-1);
+        }
         // Right bumper runs launcher and feeds once it reaches speed.
         launch();
-
-        // transfer servo reverse code that i made in 30 seconds
-        if (gamepad1.x) {
-            transferServo.setPower(-1);
-        } else if (!gamepad1.right_bumper) {
-            transferServo.setPower(0);
-        }
 
         intakePower = Math.max(-1.0, Math.min(1.0, intakePower));
 

@@ -19,7 +19,7 @@ public class Unicorns_Auton_C0 extends LinearOpMode {
         ElapsedTime timer = new ElapsedTime();
 
         try {
-            while (opModeIsActive() && timer.seconds() < 12.0) {
+            while (opModeIsActive() && timer.seconds() < 7.0) {
                 board.shoot(true, timer.seconds() >= 2.0);
                 idle();
             }

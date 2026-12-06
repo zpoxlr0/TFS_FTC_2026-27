@@ -133,9 +133,9 @@ public class Narwhals_TeleOp_A extends OpMode {
 
         // Right trigger intakes; left trigger reverses.
         intakePower = gamepad1.right_trigger - gamepad1.left_trigger;
-        if (gamepad1.x) {
-            outtakeMotor.setVelocity(-1);
-            transferServo.setPower(-1);
+        if (gamepad1.left_trigger > 0) {
+            outtakeMotor.setVelocity(-gamepad1.left_trigger);
+            transferServo.setPower(-10);
         }
         // Right bumper runs launcher and feeds once it reaches speed.
         launch();

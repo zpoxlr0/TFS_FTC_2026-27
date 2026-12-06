@@ -17,7 +17,7 @@ public class Unicorns_Auton_C extends OpMode {
 
     // Waypoint to the left of the hive; set X and Y on the test field.
     private static final double[] POINT_A =
-            {Double.NaN, Double.NaN, 0};
+            {-50.0, 70.0, 0};
 
     private static final double[] POINT_B =
             {47.0, 63.0, 0};
@@ -28,9 +28,9 @@ public class Unicorns_Auton_C extends OpMode {
     private static final double DRIVE_SPEED = 0.35;
 
     // Enable only if robot-left points toward the intended wall at B.
-    private static final boolean ADD_LEFT_STRAFE = false;
+    private static final boolean ADD_LEFT_STRAFE = true;
     private static final double STRAFE_POWER = 0.20;
-    private static final double STRAFE_SECONDS = 0.20;
+    private static final double STRAFE_SECONDS = 0.250;
 
     private enum State {
         SHOOT,

@@ -61,11 +61,11 @@ public class Narwhals_TeleOp_A extends OpMode {
         frontLeftMotor =
                 hardwareMap.get(DcMotor.class, "front_left_motor");
         backLeftMotor =
-                hardwareMap.get(DcMotor.class, "back_left_motor");
+                hardwareMap.get(DcMotor.class, "back_right_motor");
         frontRightMotor =
                 hardwareMap.get(DcMotor.class, "front_right_motor");
         backRightMotor =
-                hardwareMap.get(DcMotor.class, "back_right_motor");
+                hardwareMap.get(DcMotor.class, "back_left_motor");
 
         intakeMotor =
                 hardwareMap.get(DcMotor.class, "intake_motor");

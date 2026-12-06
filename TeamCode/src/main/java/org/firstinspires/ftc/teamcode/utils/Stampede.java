@@ -33,7 +33,7 @@ public class Stampede {
 
     public SparkFunOTOS otos = null;
 
-    boolean hasWheelEncoders = false;
+    boolean hasWheelEncoders = true;
     /**
      * FORWARD_ENCODER_COUNTS_PER_INCH, RIGHT_ENCODER_COUNTS_PER_INCH, CW_ENCODER_COUNTS_PER_DEGREE
      * are used when using wheel encoders (not odometry pods). For calibration you are going to do 3 different tests,
@@ -204,7 +204,7 @@ public class Stampede {
         // If using wheel encoders pass true, otherwise pass false
         initWheelHardware(true);
         // If using odometry pods pass true, otherwise pass false
-        if (true) {
+        if (false) {
             odopodLeft = hwMap.get(DcMotorEx.class, "odoleft");
             odopodRight = hwMap.get(DcMotorEx.class, "odoright");
             odopodMiddle = hwMap.get(DcMotorEx.class, "odomid");

@@ -25,7 +25,7 @@ public class Unicorns_Auton_C0 extends LinearOpMode {
             }
 
             board.drive(1,0,0,1);
-            sleep(100);
+            sleep(500);
             board.drive(1,0,0,0);
         }
         finally {

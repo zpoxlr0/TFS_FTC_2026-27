@@ -82,10 +82,10 @@ public class Narwhals_TeleOp_A extends OpMode {
         // StarterBot direction convention.
         // Each motor can now be adjusted independently.
 
-        frontLeftMotor.setDirection(DcMotor.Direction.FORWARD);
-        backLeftMotor.setDirection(DcMotor.Direction.REVERSE);
+        frontLeftMotor.setDirection(DcMotor.Direction.REVERSE);
+        backLeftMotor.setDirection(DcMotor.Direction.FORWARD);
         frontRightMotor.setDirection(DcMotor.Direction.REVERSE);
-        backRightMotor.setDirection(DcMotor.Direction.FORWARD);
+        backRightMotor.setDirection(DcMotor.Direction.REVERSE);
 
         for (DcMotor motor : new DcMotor[]{
                 frontLeftMotor,
@@ -100,6 +100,7 @@ public class Narwhals_TeleOp_A extends OpMode {
 
         intakeMotor.setPower(0);
         intakeMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        intakeMotor.setDirection(DcMotor.Direction.REVERSE);
         intakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         // Preserve the starter's encoder-based launcher control.
@@ -108,6 +109,7 @@ public class Narwhals_TeleOp_A extends OpMode {
                 DcMotor.RunMode.RUN_USING_ENCODER,
                 new PIDFCoefficients(40, 0, 0, 12.5)
         );
+        outtakeMotor.setDirection(DcMotor.Direction.REVERSE);
         outtakeMotor.setVelocity(0);
 
         leftIntake.setDirection(DcMotorSimple.Direction.FORWARD);
@@ -177,9 +179,9 @@ public class Narwhals_TeleOp_A extends OpMode {
         );
 
         frontLeftPower = (forward + strafe + turn) / scale;
-        backLeftPower = (forward - strafe + turn) / scale;
+        backLeftPower = (forward + strafe - turn) / scale;
         frontRightPower = (forward - strafe - turn) / scale;
-        backRightPower = (forward + strafe - turn) / scale;
+        backRightPower = (forward - strafe + turn) / scale;
 
         frontLeftMotor.setPower(frontLeftPower);
         backLeftMotor.setPower(backLeftPower);

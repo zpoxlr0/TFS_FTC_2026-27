@@ -36,8 +36,7 @@ public class Unicorns_Auton_C extends OpMode {
         FAILED
     }
 
-    private final Unicorns_ProgrammingBoard board =
-            new Unicorns_ProgrammingBoard();
+    private final Unicorns_ProgrammingBoard board = new Unicorns_ProgrammingBoard();
 
     private final ElapsedTime runtime = new ElapsedTime();
     private final ElapsedTime stateTime = new ElapsedTime();

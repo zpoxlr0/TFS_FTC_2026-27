@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 
 @Autonomous(name = "Narwhals Auton B", group = "Narwhals")
-public class Narwhals_TeleOp_B extends OpMode {
+public class Narwhals_Auton_B extends OpMode {
 
     private DcMotor frontLeftMotor;
     private DcMotor backLeftMotor;

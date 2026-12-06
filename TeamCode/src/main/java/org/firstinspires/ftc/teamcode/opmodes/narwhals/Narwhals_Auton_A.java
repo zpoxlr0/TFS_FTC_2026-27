@@ -81,8 +81,8 @@ public class Narwhals_Auton_A extends OpMode {
      * We use the minimum velocity in the launch() function to only run the
      * transfer servo when the motor is spinning fast enough to make a throw.
      */
-    public final int LAUNCHER_TARGET_VELOCITY = 1250;
-    public final int LAUNCHER_MIN_VELOCITY = 1200;
+    public final int LAUNCHER_TARGET_VELOCITY = 1500;
+    public final int LAUNCHER_MIN_VELOCITY = 1400;
 
     /*
      * Here we capture a few variables used in driving the robot.
@@ -220,7 +220,7 @@ public class Narwhals_Auton_A extends OpMode {
          * Note: The settings here assume direct drive on left and right wheels.
          * Gear reductions or 90-degree drives may require direction flips.
          */
-        frontLeftMotor.setDirection(DcMotor.Direction.FORWARD);
+        frontLeftMotor.setDirection(DcMotor.Direction.REVERSE);
         backLeftMotor.setDirection(DcMotor.Direction.FORWARD);
 
         frontRightMotor.setDirection(DcMotor.Direction.REVERSE);

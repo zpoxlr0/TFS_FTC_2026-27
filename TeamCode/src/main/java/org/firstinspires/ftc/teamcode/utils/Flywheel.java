@@ -17,8 +17,8 @@ public class Flywheel {
     public double kV_S = 0.000145;
     public double kS_C = 0.043;
     public double kS_S = 0.110;
-    public double kP_C = 0.00001;
-    public double kP_S = 0.000008;
+    public double kP_C = 0.000011;
+    public double kP_S = 0.000009;
 
     public void init(HardwareMap hwMap) {
         counterroller = hwMap.get(DcMotorEx.class, "counterspin_motor");

@@ -220,7 +220,7 @@ public class Narwhals_Auton_A extends OpMode {
          * Note: The settings here assume direct drive on left and right wheels.
          * Gear reductions or 90-degree drives may require direction flips.
          */
-        frontLeftMotor.setDirection(DcMotor.Direction.FORWARD);
+        frontLeftMotor.setDirection(DcMotor.Direction.REVERSE);
         backLeftMotor.setDirection(DcMotor.Direction.FORWARD);
 
         frontRightMotor.setDirection(DcMotor.Direction.REVERSE);

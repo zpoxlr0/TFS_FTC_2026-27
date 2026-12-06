@@ -217,6 +217,10 @@ public class Unicorns_ProgrammingBoard {
         }
     }
 
+    public void setShooterRPM(double outtakeRPM, double counterspinRPM) {
+        setShooterSpeedRPMs(outtakeRPM, counterspinRPM);
+    }
+
     public double getOuttakeTargetVelocity() {
         return outtakeTargetVelocity;
     }

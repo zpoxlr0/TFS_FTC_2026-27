@@ -20,7 +20,7 @@ public class Unicorns_Auton_C extends OpMode {
             {-50.0, 70.0, 0};
 
     private static final double[] POINT_B =
-            {47.0, 63.0, 0};
+            {47.0, 75.0, 0};
 
     // Starting values to tune.
     private static final double SPIN_UP_SECONDS = 2.0;

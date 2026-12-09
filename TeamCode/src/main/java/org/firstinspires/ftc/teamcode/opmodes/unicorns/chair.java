@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.utils.Unicorns_ProgrammingBoard;
 
-@TeleOp(name = "Unicorns TeleOp A", group = "Unicorns Comp OpMode")
+@TeleOp(name = "chair", group = "Unicorns Comp OpMode")
 public class chair extends LinearOpMode {
 
     private final Unicorns_ProgrammingBoard board = new Unicorns_ProgrammingBoard();
